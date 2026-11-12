@@ -409,22 +409,169 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. Scroll Fade-Up Observer
+  // 8. Scroll Fade-Up Observer & Staggered Cards
   // --------------------------------------------------------------------------
   function initScrollFadeUp() {
+    const autoTargets = document.querySelectorAll(
+      '.live-video-feature-box, .stat-ribbon-item, .faq-item, .asym-gallery-grid .gallery-grid-card, .contact-card'
+    );
+    autoTargets.forEach(el => {
+      if (!el.classList.contains('fade-up-element')) {
+        el.classList.add('fade-up-element');
+      }
+    });
+
+    const staggerGroups = document.querySelectorAll(
+      '.attractions-grid, .packages-grid, .asym-gallery-grid, .live-video-features, .faq-list, .about-stats-ribbon, .contact-info-panel'
+    );
+    staggerGroups.forEach(group => {
+      const children = group.querySelectorAll('.fade-up-element');
+      children.forEach((child, idx) => {
+        const delayMs = (idx % 4) * 85;
+        child.dataset.staggerDelay = String(delayMs);
+      });
+    });
+
     const elements = document.querySelectorAll('.fade-up-element');
     if (elements.length === 0) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      elements.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
 
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+          const el = entry.target;
+          const delayMs = parseInt(el.dataset.staggerDelay || '0', 10);
+          if (delayMs > 0) {
+            el.style.transitionDelay = delayMs + 'ms';
+          }
+          el.classList.add('is-visible');
+          if (delayMs > 0) {
+            setTimeout(() => {
+              el.style.transitionDelay = '';
+            }, delayMs + 750);
+          }
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    elements.forEach(el => observer.observe(el));
+  }
+
+  // --------------------------------------------------------------------------
+  // 8b. Scroll Progress Bar & Typewriter Cursor Effect
+  // --------------------------------------------------------------------------
+  function initScrollProgressBar() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.querySelector('.scroll-progress-bar')) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    let ticking = false;
+    function updateBar() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateBar);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateBar();
+  }
+
+  function splitGraphemes(text) {
+    if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+      const segmenter = new Intl.Segmenter('ta', { granularity: 'grapheme' });
+      return Array.from(segmenter.segment(text), seg => seg.segment);
+    }
+    return Array.from(text);
+  }
+
+  function initScrollTypewriter() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const targets = document.querySelectorAll(
+      '.page-banner-title, .section-title, .traditional-quote, .leader-quote, .form-title, .attractions-cta-text h3, .instagram-strip h3'
+    );
+    if (targets.length === 0) return;
+
+    targets.forEach(el => {
+      if (el.dataset.twReady === 'true') return;
+      const rawText = el.textContent.trim().replace(/\s+/g, ' ');
+      if (!rawText) return;
+
+      el.dataset.twReady = 'true';
+      el.dataset.twRaw = rawText;
+      el.setAttribute('aria-label', rawText);
+      el.classList.add('tw-host');
+      el.innerHTML = `<span class="tw-ghost" aria-hidden="true"></span><span class="tw-live" aria-hidden="true"><span class="tw-text"></span><span class="tw-cursor"></span></span>`;
+      el.querySelector('.tw-ghost').textContent = rawText;
+    });
+
+    function runTypewriter(el) {
+      if (el.dataset.twStarted === 'true') return;
+      el.dataset.twStarted = 'true';
+
+      const rawText = el.dataset.twRaw || '';
+      const graphemes = splitGraphemes(rawText);
+      const textSpan = el.querySelector('.tw-text');
+      const cursorSpan = el.querySelector('.tw-cursor');
+      if (!textSpan || !cursorSpan) return;
+
+      const stepMs = graphemes.length > 55 ? 16 : 24;
+      let index = 0;
+      let startTime = null;
+
+      function tick(now) {
+        if (startTime === null) startTime = now;
+        const targetIndex = Math.min(graphemes.length, Math.floor((now - startTime) / stepMs) + 1);
+        if (targetIndex > index) {
+          index = targetIndex;
+          textSpan.textContent = graphemes.slice(0, index).join('');
+        }
+
+        if (index < graphemes.length) {
+          requestAnimationFrame(tick);
+        } else {
+          cursorSpan.classList.add('is-done');
+          setTimeout(() => {
+            el.classList.remove('tw-host');
+            el.removeAttribute('aria-label');
+            el.textContent = rawText;
+          }, 1500);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          runTypewriter(entry.target);
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.2, rootMargin: '0px 0px -25px 0px' });
 
-    elements.forEach(el => observer.observe(el));
+    targets.forEach(el => {
+      if (el.dataset.twReady === 'true') {
+        observer.observe(el);
+      }
+    });
   }
 
   // --------------------------------------------------------------------------
@@ -493,9 +640,28 @@
         return;
       }
 
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cardObserver = reducedMotion
+        ? null
+        : new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const card = entry.target;
+                const delay = parseInt(card.dataset.staggerDelay || '0', 10);
+                if (delay > 0) card.style.transitionDelay = delay + 'ms';
+                card.classList.add('is-visible');
+                if (delay > 0) {
+                  setTimeout(() => { card.style.transitionDelay = ''; }, delay + 750);
+                }
+                obs.unobserve(card);
+              }
+            });
+          }, { threshold: 0.08 });
+
       itemsToRender.forEach((item, index) => {
         const card = document.createElement('div');
-        card.className = 'gallery-card fade-up-element is-visible';
+        card.className = reducedMotion ? 'gallery-card fade-up-element is-visible' : 'gallery-card fade-up-element';
+        card.dataset.staggerDelay = String((index % 4) * 75);
         card.setAttribute('data-category', item.category);
 
         const isVideo = item.type === 'video';
@@ -525,6 +691,7 @@
         });
 
         galleryContainer.appendChild(card);
+        if (cardObserver) cardObserver.observe(card);
       });
     }
 
@@ -749,6 +916,8 @@
     highlightActiveNavLink();
     initHeroSlideshow();
     initCountUpStats();
+    initScrollProgressBar();
+    initScrollTypewriter();
     initScrollFadeUp();
     initFaqAccordion();
     initGalleryPage();
