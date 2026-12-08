@@ -3,148 +3,6 @@
 (function () {
   'use strict';
 
-  const GALLERY_ITEMS = [
-    {
-      id: 1,
-      src: "assets/videos/temple-performance.mp4",
-      category: "videos",
-      type: "video",
-      title: "Temple Chendamelam (கோவில் திருவிழா)",
-      caption: "Sacred temple Chendamelam rhythm performance with traditional lamp ceremony."
-    },
-    {
-      id: 2,
-      src: "assets/videos/marriage-performance.mp4",
-      category: "videos",
-      type: "video",
-      title: "Marriage Chendamelam (திருமண வரவேற்பு)",
-      caption: "High-energy wedding stage Chendamelam reception performance with grand celebration."
-    },
-    {
-      id: 3,
-      src: "assets/images/troupe.jpg",
-      category: "temple",
-      type: "image",
-      title: "AK Chendamelam Festival Troupe",
-      caption: "Full uniformed Kerala percussion ensemble in traditional Kasavu attire ready for temple & wedding performances."
-    },
-    {
-      id: 4,
-      src: "assets/images/singari-melam.jpg",
-      category: "processions",
-      type: "image",
-      title: "Singari Melam Live Performance",
-      caption: "High-voltage energetic Kerala Singari Melam with synchronized dynamic steps, acrobatics, and rapid drumming."
-    },
-    {
-      id: 5,
-      src: "assets/images/nadaswaram.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Traditional Nadaswaram & Thavil",
-      caption: "Auspicious classical Mangala Isai by master Nadaswaram and Thavil vidwans for wedding muhurthams and poojas."
-    },
-    {
-      id: 6,
-      src: "assets/images/chariot.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Royal Wedding Chariot Entry",
-      caption: "Majestic flower-garlanded royal horse chariot (Ratham) with traditional silk canopy for grand groom and couple arrivals."
-    },
-    {
-      id: 7,
-      src: "assets/images/doli-baza.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Royal Doli Baza (Bridal Pallakku)",
-      caption: "Opulent handcrafted royal doli (bridal pallakku) with fresh flower decor and traditional uniformed bearers."
-    },
-    {
-      id: 8,
-      src: "assets/images/welcome-girls.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Traditional Welcome Girls (Aarthi)",
-      caption: "Graceful traditional welcome hospitality in authentic Kerala Kasavu sarees with brass lamps, rose water, and flower petals."
-    },
-    {
-      id: 10,
-      src: "assets/images/surprise-dance-entry.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Grand Surprise Dance Wedding Entry",
-      caption: "Grand couple entrance with smoke cannons, cold pyros, synchronized dancers, and celebratory beats."
-    },
-    {
-      id: 11,
-      src: "assets/images/photography.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Wedding Photography & Film",
-      caption: "Professional high-definition candid photography, 4K cinematic reels, aerial drone shoots, and luxury wedding albums."
-    },
-    {
-      id: 12,
-      src: "assets/images/kathakali-theyyam.jpg",
-      category: "temple",
-      type: "image",
-      title: "Kerala Theyyam & Kathakali Traditional Art",
-      caption: "Majestic Kerala classical and spiritual art forms with authentic Vesham makeup, divine mudras, and royal attire."
-    },
-    {
-      id: 13,
-      src: "assets/images/stage-decoration.jpg",
-      category: "decor",
-      type: "image",
-      title: "Designer Floral Stage Decoration",
-      caption: "Grand floral arches, royal couch setup, and elegant event lighting for wedding and reception."
-    },
-    {
-      id: 14,
-      src: "assets/images/dj-music.jpg",
-      category: "decor",
-      type: "image",
-      title: "Live DJ Music & Club Party Lighting",
-      caption: "High-octane sound console and dynamic moving-head lights for wedding sangeet, reception, and youth parties."
-    },
-    {
-      id: 15,
-      src: "assets/images/popcorn-stall.jpg",
-      category: "decor",
-      type: "image",
-      title: "Live Fresh Popcorn Machine Stall",
-      caption: "Hot, buttery fresh popcorn popped live on-site with vintage cinema stall presentation."
-    },
-    {
-      id: 16,
-      src: "assets/images/cotton-candy.jpg",
-      category: "decor",
-      type: "image",
-      title: "Sweet Fluffy Cotton Candy Cart",
-      caption: "Pastel carnival wagon spinning fresh colorful cotton candy treats for wedding guests and kids."
-    },
-    {
-      id: 17,
-      src: "assets/images/mascot-costume-1.jpg",
-      category: "decor",
-      type: "image",
-      title: "Tom & Jerry Mascot Characters",
-      caption: "Exciting walk-around cartoon mascot suits to entertain families, kids, and guests."
-    },
-    {
-      id: 18,
-      src: "assets/images/mascot-costume-2.jpg",
-      category: "decor",
-      type: "image",
-      title: "Giant Panda & Gorilla Mascot Costumes",
-      caption: "Friendly giant Panda and Kong Gorilla mascots creating high-energy interactive fun."
-    }
-  ];
-
-  // Expose gallery items globally for flexibility
-  window.GALLERY_ITEMS = GALLERY_ITEMS;
-
   // --------------------------------------------------------------------------
   // 2. Helper Functions
   // --------------------------------------------------------------------------
@@ -405,7 +263,7 @@
   // --------------------------------------------------------------------------
   function initScrollFadeUp() {
     const autoTargets = document.querySelectorAll(
-      '.live-video-feature-box, .stat-ribbon-item, .faq-item, .asym-gallery-grid .gallery-grid-card, .contact-card'
+      '.live-video-feature-box, .stat-ribbon-item, .faq-item, .contact-card'
     );
     autoTargets.forEach(el => {
       if (!el.classList.contains('fade-up-element')) {
@@ -414,7 +272,7 @@
     });
 
     const staggerGroups = document.querySelectorAll(
-      '.attractions-grid, .packages-grid, .asym-gallery-grid, .live-video-features, .faq-list, .about-stats-ribbon, .contact-info-panel'
+      '.attractions-grid, .packages-grid, .live-video-features, .faq-list, .about-stats-ribbon, .contact-info-panel'
     );
     staggerGroups.forEach(group => {
       const children = group.querySelectorAll('.fade-up-element');
@@ -607,189 +465,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 10. Gallery Renderer, Filtering & Lightbox (gallery.html)
-  // --------------------------------------------------------------------------
-  function initGalleryPage() {
-    const galleryContainer = document.getElementById('galleryContainer');
-    const filterButtons = document.querySelectorAll('.gallery-filter-btn');
-    if (!galleryContainer) return;
-
-    let activeFilter = 'all';
-    let currentLightboxIndex = 0;
-    let filteredItems = [...GALLERY_ITEMS];
-
-    // Render cards into container
-    function renderGallery(itemsToRender) {
-      filteredItems = itemsToRender;
-      galleryContainer.innerHTML = '';
-
-      if (itemsToRender.length === 0) {
-        galleryContainer.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-            No items found for this category.
-          </div>
-        `;
-        return;
-      }
-
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cardObserver = reducedMotion
-        ? null
-        : new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                const card = entry.target;
-                const delay = parseInt(card.dataset.staggerDelay || '0', 10);
-                if (delay > 0) card.style.transitionDelay = delay + 'ms';
-                card.classList.add('is-visible');
-                if (delay > 0) {
-                  setTimeout(() => { card.style.transitionDelay = ''; }, delay + 750);
-                }
-                obs.unobserve(card);
-              }
-            });
-          }, { threshold: 0.08 });
-
-      itemsToRender.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = reducedMotion ? 'gallery-card fade-up-element is-visible' : 'gallery-card fade-up-element';
-        card.dataset.staggerDelay = String((index % 4) * 75);
-        card.setAttribute('data-category', item.category);
-
-        const isVideo = item.type === 'video';
-        const badgeLabel = isVideo ? 'Video' : item.category.toUpperCase();
-        const mediaHtml = isVideo
-          ? `<video src="${item.src}#t=0.1" muted preload="metadata" playsinline></video>`
-          : `<img src="${item.src}" alt="${item.title}" loading="lazy">`;
-
-        card.innerHTML = `
-          <div class="gallery-card-badge-top">${badgeLabel}</div>
-          ${isVideo ? `
-            <div class="video-play-indicator" aria-label="Play Video">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          ` : ''}
-          <div class="media-frame">
-            ${mediaHtml}
-          </div>
-          <div class="gallery-card-overlay">
-            <span class="gallery-card-badge">${badgeLabel}</span>
-            <h4 class="gallery-card-title">${item.title}</h4>
-          </div>
-        `;
-
-        card.addEventListener('click', () => {
-          openLightbox(index);
-        });
-
-        galleryContainer.appendChild(card);
-        if (cardObserver) cardObserver.observe(card);
-      });
-    }
-
-    // Filter Navigation Handler
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        activeFilter = btn.getAttribute('data-filter');
-
-        if (activeFilter === 'all') {
-          renderGallery(GALLERY_ITEMS);
-        } else if (activeFilter === 'videos') {
-          renderGallery(GALLERY_ITEMS.filter(it => it.type === 'video'));
-        } else {
-          renderGallery(GALLERY_ITEMS.filter(it => it.category === activeFilter));
-        }
-      });
-    });
-
-    // Initial render
-    renderGallery(GALLERY_ITEMS);
-
-    // Lightbox Functionality
-    const lightboxModal = document.getElementById('lightboxModal');
-    const lightboxMedia = document.getElementById('lightboxMedia');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lightboxPrev = document.getElementById('lightboxPrev');
-    const lightboxNext = document.getElementById('lightboxNext');
-
-    if (!lightboxModal) return;
-
-    function openLightbox(index) {
-      currentLightboxIndex = index;
-      updateLightboxContent();
-      lightboxModal.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      lightboxModal.classList.remove('is-open');
-      document.body.style.overflow = '';
-      if (lightboxMedia) {
-        // Pause any playing video
-        const vid = lightboxMedia.querySelector('video');
-        if (vid) vid.pause();
-        lightboxMedia.innerHTML = '';
-      }
-    }
-
-    function updateLightboxContent() {
-      const item = filteredItems[currentLightboxIndex];
-      if (!item) return;
-
-      lightboxMedia.innerHTML = '';
-      if (item.type === 'video') {
-        const videoEl = document.createElement('video');
-        videoEl.src = item.src;
-        videoEl.poster = item.poster || '';
-        videoEl.controls = true;
-        videoEl.autoplay = true;
-        videoEl.playsInline = true;
-        lightboxMedia.appendChild(videoEl);
-      } else {
-        const imgEl = document.createElement('img');
-        imgEl.src = item.src;
-        imgEl.alt = item.title;
-        lightboxMedia.appendChild(imgEl);
-      }
-
-      if (lightboxCaption) {
-        lightboxCaption.innerHTML = `<strong>${item.title}</strong> — ${item.caption}`;
-      }
-    }
-
-    function showPrev() {
-      currentLightboxIndex = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
-      updateLightboxContent();
-    }
-
-    function showNext() {
-      currentLightboxIndex = (currentLightboxIndex + 1) % filteredItems.length;
-      updateLightboxContent();
-    }
-
-    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    if (lightboxPrev) lightboxPrev.addEventListener('click', showPrev);
-    if (lightboxNext) lightboxNext.addEventListener('click', showNext);
-
-    lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal) {
-        closeLightbox();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightboxModal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 11. Interactive Contact Enquiry Form to WhatsApp (contact.html)
+  // 10. Interactive Contact Enquiry Form to WhatsApp (contact.html)
   // --------------------------------------------------------------------------
   function initContactForm() {
     const form = document.getElementById('enquiryForm');
@@ -912,7 +588,6 @@
     initScrollTypewriter();
     initScrollFadeUp();
     initFaqAccordion();
-    initGalleryPage();
     initAttractionsFilter();
     initLiveVideoPlayer();
     initContactForm();
