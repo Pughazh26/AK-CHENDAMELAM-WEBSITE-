@@ -69,14 +69,6 @@
       caption: "Graceful traditional welcome hospitality in authentic Kerala Kasavu sarees with brass lamps, rose water, and flower petals."
     },
     {
-      id: 9,
-      src: "assets/images/welcome-dance.jpg",
-      category: "weddings",
-      type: "image",
-      title: "Ceremonial Welcome Dance",
-      caption: "Mesmerizing Kerala classical and folk welcome dance performances receiving dignitaries and wedding couples."
-    },
-    {
       id: 10,
       src: "assets/images/surprise-dance-entry.jpg",
       category: "weddings",
@@ -413,7 +405,7 @@
   // --------------------------------------------------------------------------
   function initScrollFadeUp() {
     const autoTargets = document.querySelectorAll(
-      '.live-video-feature-box, .stat-minimal-card, .faq-item, .asym-gallery-grid .gallery-grid-card, .bento-card, .process-step-card, .timeline-node'
+      '.live-video-feature-box, .stat-ribbon-item, .faq-item, .asym-gallery-grid .gallery-grid-card, .contact-card'
     );
     autoTargets.forEach(el => {
       if (!el.classList.contains('fade-up-element')) {
@@ -422,12 +414,12 @@
     });
 
     const staggerGroups = document.querySelectorAll(
-      '.attractions-grid, .packages-grid, .asym-gallery-grid, .live-video-features, .faq-list, .about-stats-row, .bento-showcase-grid, .process-strip-grid, .timeline-connector'
+      '.attractions-grid, .packages-grid, .asym-gallery-grid, .live-video-features, .faq-list, .about-stats-ribbon, .contact-info-panel'
     );
     staggerGroups.forEach(group => {
       const children = group.querySelectorAll('.fade-up-element');
       children.forEach((child, idx) => {
-        const delayMs = (idx % 5) * 80;
+        const delayMs = (idx % 4) * 85;
         child.dataset.staggerDelay = String(delayMs);
       });
     });
@@ -463,137 +455,8 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8b. Hero Ambient Particle Sphere + Scroll Word Reveal + Typewriter
+  // 8b. Scroll Progress Bar & Typewriter Cursor Effect
   // --------------------------------------------------------------------------
-  function initHeroParticles() {
-    const canvas = document.getElementById('heroParticlesCanvas');
-    if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let rafId = null;
-    let isVisible = true;
-    const particles = [];
-    const COUNT = 110;
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    for (let i = 0; i < COUNT; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const radiusFactor = Math.sqrt(Math.random());
-      particles.push({
-        angle,
-        radiusFactor,
-        speed: (Math.random() * 0.002 + 0.0008) * (Math.random() > 0.5 ? 1 : -1),
-        size: Math.random() * 2.2 + 0.9,
-        alpha: Math.random() * 0.55 + 0.2,
-        warm: Math.random() > 0.35
-      });
-    }
-
-    function draw() {
-      if (!isVisible) return;
-      ctx.clearRect(0, 0, width, height);
-      const cx = width * 0.62;
-      const cy = height * 0.48;
-      const maxR = Math.min(width, height) * 0.44;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.angle += p.speed;
-        const r = p.radiusFactor * maxR;
-        const x = cx + Math.cos(p.angle) * r;
-        const y = cy + Math.sin(p.angle) * r * 0.88;
-
-        ctx.beginPath();
-        ctx.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.warm
-          ? `rgba(234, 84, 36, ${p.alpha})`
-          : `rgba(230, 197, 103, ${p.alpha * 0.8})`;
-        ctx.fill();
-      }
-      rafId = requestAnimationFrame(draw);
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    const heroObserver = new IntersectionObserver((entries) => {
-      isVisible = entries[0].isIntersecting;
-      if (isVisible && !rafId) {
-        rafId = requestAnimationFrame(draw);
-      } else if (!isVisible && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }, { threshold: 0.05 });
-
-    heroObserver.observe(canvas);
-    rafId = requestAnimationFrame(draw);
-  }
-
-  function initScrollWordReveal() {
-    const statements = document.querySelectorAll('.scroll-reveal-statement');
-    if (statements.length === 0) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    statements.forEach(el => {
-      const text = el.textContent.trim().replace(/\s+/g, ' ');
-      if (!text) return;
-      const words = text.split(' ');
-      el.innerHTML = words
-        .map(w => `<span class="reveal-word${reduced ? ' is-lit' : ''}">${w}</span>`)
-        .join(' ');
-    });
-
-    if (reduced) return;
-
-    let ticking = false;
-    function updateWords() {
-      const vh = window.innerHeight || 800;
-      statements.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        const spans = el.querySelectorAll('.reveal-word');
-        if (!spans.length) return;
-
-        const start = vh * 0.85;
-        const end = vh * 0.25;
-        const progress = Math.min(Math.max((start - rect.top) / (start - end), 0), 1);
-        const litCount = Math.floor(progress * spans.length);
-
-        spans.forEach((sp, idx) => {
-          if (idx <= litCount) {
-            sp.classList.add('is-lit');
-          } else {
-            sp.classList.remove('is-lit');
-          }
-        });
-      });
-      ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateWords);
-        ticking = true;
-      }
-    }, { passive: true });
-    updateWords();
-  }
-
   function initScrollProgressBar() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (document.querySelector('.scroll-progress-bar')) return;
@@ -633,7 +496,7 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const targets = document.querySelectorAll(
-      '.page-banner-title, .editorial-heading .serif-accent, .owner-quote, .form-title, .editorial-cta-banner h3'
+      '.page-banner-title, .section-title, .traditional-quote, .leader-quote, .form-title, .attractions-cta-text h3, .instagram-strip h3'
     );
     if (targets.length === 0) return;
 
@@ -660,7 +523,7 @@
       const cursorSpan = el.querySelector('.tw-cursor');
       if (!textSpan || !cursorSpan) return;
 
-      const stepMs = graphemes.length > 55 ? 16 : 26;
+      const stepMs = graphemes.length > 55 ? 16 : 24;
       let index = 0;
       let startTime = null;
 
@@ -762,7 +625,7 @@
 
       if (itemsToRender.length === 0) {
         galleryContainer.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--ink-dark-muted);">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
             No items found for this category.
           </div>
         `;
@@ -1043,10 +906,8 @@
     applyConfigLinks();
     initMobileMenu();
     highlightActiveNavLink();
-    initHeroParticles();
     initHeroSlideshow();
     initCountUpStats();
-    initScrollWordReveal();
     initScrollProgressBar();
     initScrollTypewriter();
     initScrollFadeUp();
