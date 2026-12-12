@@ -521,11 +521,26 @@
     });
   }
 
-  // Live performance dual video player
+  // Live performance multi-video player (auto-pauses siblings when one plays)
   function initLiveVideoPlayer() {
-    const setupVideo = (videoId, btnId, otherVideoId) => {
-      const video = document.getElementById(videoId);
-      const playBtn = document.getElementById(btnId);
+    const cards = Array.from(document.querySelectorAll('#live-performance .live-video-card'));
+    if (!cards.length) return;
+
+    const allVideos = cards
+      .map(card => card.querySelector('video.live-video-player'))
+      .filter(Boolean);
+
+    function pauseOtherVideos(activeVideo) {
+      allVideos.forEach(other => {
+        if (other !== activeVideo && !other.paused) {
+          other.pause();
+        }
+      });
+    }
+
+    cards.forEach(card => {
+      const video = card.querySelector('video.live-video-player');
+      const playBtn = card.querySelector('.video-custom-play-btn');
       if (!video) return;
 
       const setInitialFrame = () => {
@@ -542,11 +557,7 @@
 
       if (playBtn) {
         playBtn.addEventListener('click', function () {
-          const other = document.getElementById(otherVideoId);
-          if (other && !other.paused) {
-            other.pause();
-          }
-
+          pauseOtherVideos(video);
           if (video.currentTime <= 0.2) {
             video.currentTime = 0;
           }
@@ -558,10 +569,7 @@
 
       video.addEventListener('play', function () {
         if (playBtn) playBtn.classList.add('is-hidden');
-        const other = document.getElementById(otherVideoId);
-        if (other && !other.paused) {
-          other.pause();
-        }
+        pauseOtherVideos(video);
       });
 
       video.addEventListener('pause', function () {
@@ -572,10 +580,7 @@
         if (playBtn) playBtn.classList.remove('is-hidden');
         try { video.currentTime = 0.1; } catch (e) {}
       });
-    };
-
-    setupVideo('livePerformanceVideo1', 'liveVideoPlayBtn1', 'livePerformanceVideo2');
-    setupVideo('livePerformanceVideo2', 'liveVideoPlayBtn2', 'livePerformanceVideo1');
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {

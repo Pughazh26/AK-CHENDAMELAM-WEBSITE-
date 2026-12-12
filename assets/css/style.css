@@ -1,4 +1,5 @@
 /* AK Chendamelam - Main Stylesheet */
+/* AK Chendamelam - Main Stylesheet */
 
 /* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
@@ -60,7 +61,9 @@
 /* --------------------------------------------------------------------------
    3. Base & Reset
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -83,7 +86,8 @@ body {
   letter-spacing: -0.01em;
 }
 
-img, video {
+img,
+video {
   max-width: 100%;
   height: auto;
   display: block;
@@ -95,7 +99,10 @@ a {
   transition: var(--transition-fast);
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -162,19 +169,8 @@ ul {
   margin-bottom: 0.6rem;
 }
 
-.tamil-tag::before {
-  content: "✦";
-  font-size: 0.75rem;
-  color: var(--color-gold-light);
-  opacity: 0.85;
-}
-
 .section-cream .tamil-tag {
   color: var(--color-maroon);
-}
-
-.section-cream .tamil-tag::before {
-  color: var(--color-gold);
 }
 
 .section-title {
@@ -248,8 +244,13 @@ ul {
   opacity: 0.55;
 }
 
-.ornament-diamond::before { left: -8px; }
-.ornament-diamond::after { right: -8px; }
+.ornament-diamond::before {
+  left: -8px;
+}
+
+.ornament-diamond::after {
+  right: -8px;
+}
 
 /* --------------------------------------------------------------------------
    5. Buttons & Action Links (Refined Curved Pill Silhouette)
@@ -693,7 +694,7 @@ ul {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: 
+  background:
     radial-gradient(ellipse at center, rgba(35, 9, 11, 0.45) 0%, rgba(20, 7, 7, 0.88) 100%),
     linear-gradient(180deg, rgba(28, 11, 10, 0.65) 0%, rgba(90, 15, 20, 0.35) 45%, rgba(28, 11, 10, 0.9) 100%);
   pointer-events: none;
@@ -826,6 +827,7 @@ ul {
     border-radius: 18px;
     padding: 1.1rem 1.5rem;
   }
+
   .hero-trust-divider {
     display: none;
   }
@@ -931,6 +933,7 @@ ul {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.65rem;
   }
+
   .hero-service-pill {
     padding: 0.6rem 0.75rem;
   }
@@ -1195,10 +1198,12 @@ ul {
     text-align: center;
     padding: 1.8rem 1.4rem;
   }
+
   .attractions-cta-actions {
     flex-direction: column;
     width: 100%;
   }
+
   .attractions-cta-actions .btn {
     width: 100%;
   }
@@ -1323,7 +1328,7 @@ ul {
   aspect-ratio: 909 / 1120;
   border-radius: 28px;
   border: 1px solid rgba(201, 158, 50, 0.35);
-  box-shadow: 
+  box-shadow:
     0 25px 60px rgba(34, 20, 21, 0.14),
     0 0 0 1px rgba(255, 255, 255, 0.75) inset;
   overflow: hidden;
@@ -1517,10 +1522,24 @@ ul {
   margin-bottom: 2.25rem;
 }
 
+.live-videos-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
 @media (max-width: 860px) {
-  .live-videos-dual-grid {
+  .live-videos-dual-grid,
+  .live-videos-trio-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .live-videos-trio-grid .live-video-card {
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 
@@ -1571,6 +1590,14 @@ ul {
   display: block;
 }
 
+.live-videos-trio-grid .live-video-player-wrapper {
+  aspect-ratio: 9 / 16;
+}
+
+.live-videos-trio-grid .live-video-player {
+  object-fit: contain;
+}
+
 /* Custom Play Button Overlay */
 .video-custom-play-btn {
   position: absolute;
@@ -1619,8 +1646,15 @@ ul {
 }
 
 @keyframes playPulse {
-  0% { transform: scale(0.95); opacity: 0.9; }
-  100% { transform: scale(1.4); opacity: 0; }
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
 }
 
 /* Live Recording Badge */
@@ -1655,59 +1689,88 @@ ul {
 }
 
 @keyframes liveBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
 }
 
-/* Feature Strip */
+/* Feature Strip - Editorial Gold Top-Rule Layout */
 .live-video-features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: 0;
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(201, 158, 50, 0.35);
+  border-bottom: 1px solid rgba(201, 158, 50, 0.2);
+}
+
+.live-video-feature-box {
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(201, 158, 50, 0.18);
+  border-radius: 0;
+  padding: 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  transition: background 0.3s ease;
+}
+
+.live-video-feature-box:last-child {
+  border-right: none;
+}
+
+.live-video-feature-box:hover {
+  background: rgba(201, 158, 50, 0.05);
+}
+
+.live-video-feature-box .feature-num {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-gold);
+  margin-bottom: 0.2rem;
+}
+
+.live-video-feature-box strong {
+  display: block;
+  font-size: 1.02rem;
+  color: var(--color-cream);
+  margin-bottom: 0.3rem;
+}
+
+.live-video-feature-box p {
+  font-size: 0.88rem;
+  color: rgba(250, 245, 235, 0.76);
+  line-height: 1.6;
+  margin: 0;
 }
 
 @media (max-width: 768px) {
   .live-video-features {
     grid-template-columns: 1fr;
-    gap: 1rem;
   }
-}
 
-.live-video-feature-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(201, 158, 50, 0.2);
-  border-radius: 14px;
-  padding: 1.25rem 1.4rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
+  .live-video-feature-box {
+    border-right: none;
+    border-bottom: 1px solid rgba(201, 158, 50, 0.18);
+    padding: 1.35rem 0.5rem;
+  }
 
-.live-video-feature-box:hover {
-  border-color: rgba(201, 158, 50, 0.55);
-  transform: translateY(-3px);
-}
-
-.live-video-feature-box .feature-icon {
-  font-size: 1.6rem;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.live-video-feature-box strong {
-  display: block;
-  font-size: 0.96rem;
-  color: var(--color-gold-light);
-  margin-bottom: 0.25rem;
-}
-
-.live-video-feature-box p {
-  font-size: 0.85rem;
-  color: rgba(250, 245, 235, 0.75);
-  line-height: 1.45;
-  margin: 0;
+  .live-video-feature-box:last-child {
+    border-bottom: none;
+  }
 }
 
 /* Live Video CTA */
@@ -2323,6 +2386,7 @@ ul {
   .lightbox-prev-btn {
     left: 10px;
   }
+
   .lightbox-next-btn {
     right: 10px;
   }
@@ -2533,6 +2597,7 @@ ul {
   .floating-whatsapp span {
     display: none;
   }
+
   .floating-whatsapp {
     width: 54px;
     height: 54px;
@@ -2762,13 +2827,32 @@ ul {
 }
 
 @keyframes twCursorBlink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes twCursorFade {
-  0% { opacity: 1; width: 2.5px; margin-left: 3px; margin-right: -5.5px; }
-  100% { opacity: 0; width: 0; margin-left: 0; margin-right: 0; }
+  0% {
+    opacity: 1;
+    width: 2.5px;
+    margin-left: 3px;
+    margin-right: -5.5px;
+  }
+
+  100% {
+    opacity: 0;
+    width: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2877,16 +2961,20 @@ ul {
     width: 62px;
     height: 62px;
   }
+
   .video-custom-play-btn svg {
     width: 26px;
     height: 26px;
   }
+
   .live-video-card-title {
     font-size: 1.08rem;
   }
+
   .live-video-card-subtitle {
     font-size: 0.82rem;
   }
+
   .footer-mini-map-box iframe {
     height: 140px;
   }
