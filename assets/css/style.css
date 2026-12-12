@@ -1414,22 +1414,54 @@ ul {
   justify-content: center;
   gap: 1.5rem;
   text-align: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stat-ribbon-number {
   font-family: var(--font-heading);
   font-size: clamp(2.8rem, 4.5vw, 3.8rem);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   background: linear-gradient(135deg, #4a0e14 0%, #7e1823 50%, #c99e32 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stat-ribbon-item.is-stat-revealed .stat-ribbon-number {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .stat-ribbon-info {
   display: flex;
   flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.stat-ribbon-item.is-stat-revealed .stat-ribbon-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-ribbon-number,
+  .stat-ribbon-info {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .stat-ribbon-ta {

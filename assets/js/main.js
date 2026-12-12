@@ -219,43 +219,42 @@
   }
 
   // --------------------------------------------------------------------------
-  // 7. Count-Up Stats Animation on Scroll (index.html)
+  // 7. Smooth Staggered Stats Reveal on Scroll (index.html)
   // --------------------------------------------------------------------------
   function initCountUpStats() {
-    const statElements = document.querySelectorAll('[data-counter-target]');
-    if (statElements.length === 0) return;
+    const ribbon = document.querySelector('.about-stats-ribbon');
+    const statItems = document.querySelectorAll('.stat-ribbon-item');
+    if (!ribbon || statItems.length === 0) return;
+
+    // Ensure final values are always rendered cleanly with zero layout shift
+    document.querySelectorAll('[data-counter-target]').forEach(el => {
+      const target = el.getAttribute('data-counter-target');
+      if (target) el.textContent = target;
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      statItems.forEach(item => item.classList.add('is-stat-revealed'));
+      return;
+    }
+
+    const revealStats = () => {
+      statItems.forEach((item, idx) => {
+        setTimeout(() => {
+          item.classList.add('is-stat-revealed');
+        }, idx * 140);
+      });
+    };
 
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.getAttribute('data-counter-target'), 10);
-          const duration = 1800; // ms
-          const startTime = performance.now();
-
-          function updateCounter(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease-out cubic calculation
-            const easeOutProgress = 1 - Math.pow(1 - progress, 3);
-            const currentVal = Math.floor(easeOutProgress * target);
-
-            el.textContent = currentVal;
-
-            if (progress < 1) {
-              requestAnimationFrame(updateCounter);
-            } else {
-              el.textContent = target;
-            }
-          }
-
-          requestAnimationFrame(updateCounter);
-          obs.unobserve(el);
+          revealStats();
+          obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.25 });
 
-    statElements.forEach(el => observer.observe(el));
+    observer.observe(ribbon);
   }
 
   // --------------------------------------------------------------------------
@@ -263,7 +262,7 @@
   // --------------------------------------------------------------------------
   function initScrollFadeUp() {
     const autoTargets = document.querySelectorAll(
-      '.live-video-feature-box, .stat-ribbon-item, .faq-item, .contact-card'
+      '.live-video-feature-box, .faq-item, .contact-card'
     );
     autoTargets.forEach(el => {
       if (!el.classList.contains('fade-up-element')) {
@@ -272,7 +271,7 @@
     });
 
     const staggerGroups = document.querySelectorAll(
-      '.attractions-grid, .packages-grid, .live-video-features, .faq-list, .about-stats-ribbon, .contact-info-panel'
+      '.attractions-grid, .packages-grid, .live-video-features, .faq-list, .contact-info-panel'
     );
     staggerGroups.forEach(group => {
       const children = group.querySelectorAll('.fade-up-element');
