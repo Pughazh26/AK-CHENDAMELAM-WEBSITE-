@@ -614,7 +614,13 @@
     cards.forEach(card => {
       const video = card.querySelector('video.live-video-player');
       const playBtn = card.querySelector('.video-custom-play-btn');
+      const liveBadge = card.querySelector('.video-live-badge');
       if (!video) return;
+
+      const setOverlayHidden = (hidden) => {
+        if (playBtn) playBtn.classList.toggle('is-hidden', hidden);
+        if (liveBadge) liveBadge.classList.toggle('is-hidden', hidden);
+      };
 
       const setInitialFrame = () => {
         if (video.currentTime === 0) {
@@ -636,21 +642,21 @@
           }
           const p = video.play();
           if (p !== undefined) p.catch(function () {});
-          playBtn.classList.add('is-hidden');
+          setOverlayHidden(true);
         });
       }
 
       video.addEventListener('play', function () {
-        if (playBtn) playBtn.classList.add('is-hidden');
+        setOverlayHidden(true);
         pauseOtherVideos(video);
       });
 
       video.addEventListener('pause', function () {
-        if (playBtn) playBtn.classList.remove('is-hidden');
+        setOverlayHidden(false);
       });
 
       video.addEventListener('ended', function () {
-        if (playBtn) playBtn.classList.remove('is-hidden');
+        setOverlayHidden(false);
         try { video.currentTime = 0.1; } catch (e) {}
       });
     });

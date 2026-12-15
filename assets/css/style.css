@@ -1721,6 +1721,11 @@ ul {
   gap: 0.5rem;
   z-index: 4;
   pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.video-live-badge.is-hidden {
+  opacity: 0;
 }
 
 .live-dot {
@@ -3005,14 +3010,42 @@ ul {
 }
 
 @media (max-width: 640px) {
+  .live-video-player-wrapper {
+    border-radius: 14px;
+  }
+
+  .video-live-badge {
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 0.22rem 0.58rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+    gap: 0.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .video-live-badge span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+  }
+
   .video-custom-play-btn {
-    width: 62px;
-    height: 62px;
+    width: 52px;
+    height: 52px;
+    border-width: 2px;
   }
 
   .video-custom-play-btn svg {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
   }
 
   .live-video-card-title {
