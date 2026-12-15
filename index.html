@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="assets/images/troupe.jpg" fetchpriority="high">
   <title>AK Chendamelam | Traditional Tamil Drum Troupe & Event Management</title>
   <meta name="description"
     content="AK Chendamelam - Tamil Nadu's premier traditional chendamelam troupe for grand weddings, temple festivals, processions, and cultural events. Connect on Instagram @ak_kalasamithi.">
@@ -165,10 +165,12 @@
   <section class="hero-section" aria-label="Hero Introduction">
     <!-- Slideshow container (4 Slides including Stage Decor & Party Attractions) -->
     <div class="hero-slideshow" id="heroSlideshow">
-      <div class="hero-slide is-active" style="background-image: url('assets/images/troupe.jpg');"></div>
-      <div class="hero-slide" style="background-image: url('assets/images/singari-melam.jpg');"></div>
-      <div class="hero-slide" style="background-image: url('assets/images/chariot.jpg');"></div>
-      <div class="hero-slide" style="background-image: url('assets/images/stage-decoration.jpg');"></div>
+      <div class="hero-slide is-active">
+        <img src="assets/images/troupe.jpg" alt="AK Chendamelam Traditional Percussion Troupe" class="hero-slide-img" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-slide" data-bg="assets/images/singari-melam.jpg"></div>
+      <div class="hero-slide" data-bg="assets/images/chariot.jpg"></div>
+      <div class="hero-slide" data-bg="assets/images/stage-decoration.jpg"></div>
     </div>
 
     <!-- Dark Maroon Overlay -->
@@ -449,7 +451,7 @@
         <!-- Master Portrait Showcase (Right Column) -->
         <div class="about-portrait-col fade-up-element">
           <div class="owner-portrait-frame">
-            <img src="assets/images/owner.jpg" alt="Vallarasu Kumaran - Troupe Lead &amp; Owner, AK Chendamelam" class="owner-portrait-img">
+            <img src="assets/images/owner.jpg" alt="Vallarasu Kumaran - Troupe Lead &amp; Owner, AK Chendamelam" class="owner-portrait-img" loading="lazy">
             <div class="owner-portrait-glass-card">
               <span class="owner-card-kicker">Troupe Lead &amp; Owner</span>
               <h3 class="owner-card-name">Vallarasu Kumaran</h3>
@@ -521,7 +523,7 @@
                 id="livePerformanceVideo1"
                 class="live-video-player"
                 src="assets/videos/temple-performance.mp4#t=0.1"
-                preload="auto"
+                preload="none"
                 playsinline
                 controls
               ></video>
@@ -550,7 +552,7 @@
                 id="livePerformanceVideo2"
                 class="live-video-player"
                 src="assets/videos/marriage-performance.mp4#t=0.1"
-                preload="auto"
+                preload="none"
                 playsinline
                 controls
               ></video>
@@ -582,7 +584,7 @@
                 id="livePerformanceVideo3"
                 class="live-video-player"
                 src="assets/videos/katchi-event-chittoor.mp4#t=0.1"
-                preload="auto"
+                preload="none"
                 playsinline
                 controls
               ></video>
@@ -610,7 +612,7 @@
                 id="livePerformanceVideo4"
                 class="live-video-player"
                 src="assets/videos/gym-anniversary-event.mp4#t=0.1"
-                preload="auto"
+                preload="none"
                 playsinline
                 controls
               ></video>
@@ -638,7 +640,7 @@
                 id="livePerformanceVideo5"
                 class="live-video-player"
                 src="assets/videos/mandapam-entrance.mp4#t=0.1"
-                preload="auto"
+                preload="none"
                 playsinline
                 controls
               ></video>

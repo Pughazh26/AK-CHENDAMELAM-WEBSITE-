@@ -166,12 +166,32 @@
     let currentIndex = 0;
     let slideInterval = null;
 
+    function loadSlideBg(slide) {
+      if (!slide) return;
+      const bg = slide.getAttribute('data-bg');
+      if (bg) {
+        slide.style.backgroundImage = `url('${bg}')`;
+        slide.removeAttribute('data-bg');
+      }
+    }
+
+    function loadDeferredSlides() {
+      slides.forEach(loadSlideBg);
+    }
+
+    if (document.readyState === 'complete') {
+      loadDeferredSlides();
+    } else {
+      window.addEventListener('load', loadDeferredSlides, { once: true });
+    }
+
     function goToSlide(index) {
       slides[currentIndex].classList.remove('is-active');
       if (contentSlides[currentIndex]) contentSlides[currentIndex].classList.remove('is-active');
       if (dots[currentIndex]) dots[currentIndex].classList.remove('is-active');
 
       currentIndex = (index + slides.length) % slides.length;
+      loadSlideBg(slides[currentIndex]);
 
       slides[currentIndex].classList.add('is-active');
       if (contentSlides[currentIndex]) contentSlides[currentIndex].classList.add('is-active');
@@ -508,7 +528,28 @@
         btn.classList.add('is-active');
         const filter = btn.getAttribute('data-attraction-filter');
 
-        cards.forEach(card => {
+        const section = document.getElementById('live-performance');
+    const enableVideoMetadata = () => {
+      allVideos.forEach(v => {
+        if (v.preload === 'none') {
+          v.preload = 'metadata';
+        }
+      });
+    };
+
+    if (section && 'IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver((entries, obs) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          enableVideoMetadata();
+          obs.disconnect();
+        }
+      }, { rootMargin: '400px 0px' });
+      videoObserver.observe(section);
+    } else {
+      window.addEventListener('load', enableVideoMetadata, { once: true });
+    }
+
+    cards.forEach(card => {
           const cat = card.getAttribute('data-attraction-cat');
           if (filter === 'all' || cat === filter) {
             card.style.display = 'flex';
@@ -535,6 +576,27 @@
           other.pause();
         }
       });
+    }
+
+    const section = document.getElementById('live-performance');
+    const enableVideoMetadata = () => {
+      allVideos.forEach(v => {
+        if (v.preload === 'none') {
+          v.preload = 'metadata';
+        }
+      });
+    };
+
+    if (section && 'IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver((entries, obs) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          enableVideoMetadata();
+          obs.disconnect();
+        }
+      }, { rootMargin: '400px 0px' });
+      videoObserver.observe(section);
+    } else {
+      window.addEventListener('load', enableVideoMetadata, { once: true });
     }
 
     cards.forEach(card => {

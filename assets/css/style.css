@@ -689,6 +689,14 @@ ul {
   pointer-events: auto;
 }
 
+.hero-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
 /* Deep maroon & luxury vignette overlay ensuring high readability while showcasing the troupe */
 .hero-overlay {
   position: absolute;
@@ -2909,6 +2917,10 @@ ul {
 @media (max-width: 860px) {
   .hero-slide {
     background-position: center 20%;
+  }
+
+  .hero-slide-img {
+    object-position: center 20%;
   }
 
   .nav-menu {
