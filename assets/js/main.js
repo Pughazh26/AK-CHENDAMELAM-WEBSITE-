@@ -272,7 +272,7 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.12 });
 
     observer.observe(ribbon);
   }
@@ -318,6 +318,7 @@
             el.style.transitionDelay = delayMs + 'ms';
           }
           el.classList.add('is-visible');
+          el.dispatchEvent(new CustomEvent('fadeup:visible'));
           if (delayMs > 0) {
             setTimeout(() => {
               el.style.transitionDelay = '';
@@ -326,7 +327,7 @@
           obs.unobserve(el);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
     elements.forEach(el => observer.observe(el));
   }
@@ -400,7 +401,7 @@
       const cursorSpan = el.querySelector('.tw-cursor');
       if (!textSpan || !cursorSpan) return;
 
-      const stepMs = graphemes.length > 55 ? 16 : 24;
+      const stepMs = graphemes.length > 55 ? 20 : 30;
       let index = 0;
       let startTime = null;
 
@@ -427,14 +428,25 @@
       requestAnimationFrame(tick);
     }
 
+    const triggerAfterFade = (target) => {
+      const hiddenParent = target.closest('.fade-up-element:not(.is-visible)');
+      if (!hiddenParent) {
+        runTypewriter(target);
+        return;
+      }
+      hiddenParent.addEventListener('fadeup:visible', () => {
+        setTimeout(() => runTypewriter(target), 180);
+      }, { once: true });
+    };
+
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          runTypewriter(entry.target);
+          triggerAfterFade(entry.target);
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.2, rootMargin: '0px 0px -25px 0px' });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
     targets.forEach(el => {
       if (el.dataset.twReady === 'true') {

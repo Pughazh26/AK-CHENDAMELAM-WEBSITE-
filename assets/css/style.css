@@ -766,8 +766,10 @@ ul {
   letter-spacing: 0.02em;
   background: linear-gradient(135deg, #ffffff 0%, #faf5eb 45%, #e6c567 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.75);
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.75));
 }
 
 .hero-tagline {
@@ -1434,7 +1436,9 @@ ul {
   font-feature-settings: "lnum" 1, "tnum" 1;
   background: linear-gradient(135deg, #4a0e14 0%, #7e1823 50%, #c99e32 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
   flex-shrink: 0;
   opacity: 0;
   transform: translateY(16px) scale(0.96);
