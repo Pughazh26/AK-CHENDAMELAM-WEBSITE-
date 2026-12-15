@@ -55,6 +55,12 @@
       el.rel = "noopener noreferrer";
     });
 
+    document.querySelectorAll('[data-link="maps"]').forEach(el => {
+      if (config.MAPS_URL) el.href = config.MAPS_URL;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+
     // Phone / Call Links
     document.querySelectorAll('[data-link="tel"]').forEach(el => {
       el.href = `tel:${config.PHONE_TEL || config.PHONE_NUMBER || ""}`;
