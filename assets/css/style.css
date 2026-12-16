@@ -2979,28 +2979,29 @@ ul {
 
   .main-nav {
     flex-wrap: wrap;
+    justify-content: center;
     height: auto;
-    padding-top: 0.55rem;
+    padding-top: 0.6rem;
     padding-bottom: 0;
     gap: 0.35rem;
   }
 
   .brand-link {
-    gap: 0.55rem;
+    gap: 0.65rem;
   }
 
   .brand-logo-img {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 
   .brand-title {
-    font-size: 0.98rem;
+    font-size: 1.08rem;
   }
 
   .brand-subtitle {
-    font-size: 0.62rem;
-    letter-spacing: 0.05em;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
   }
 
   .nav-menu {
@@ -3028,15 +3029,9 @@ ul {
 
   .menu-toggle,
   .mobile-nav-drawer,
-  .mobile-drawer-backdrop {
+  .mobile-drawer-backdrop,
+  .header-action {
     display: none !important;
-  }
-
-  .header-action .btn {
-    display: inline-flex;
-    padding: 0.42rem 0.82rem;
-    font-size: 0.74rem;
-    white-space: nowrap;
   }
 
   .top-bar-greeting {
