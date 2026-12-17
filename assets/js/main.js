@@ -147,14 +147,13 @@
   // 5. Active Nav Link Highlighter
   // --------------------------------------------------------------------------
   function highlightActiveNavLink() {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const pathname = window.location.pathname;
+    const isHome = pathname === '/' || pathname.endsWith('/index.html') || pathname === 'index.html';
+    const currentFile = pathname.split('/').pop();
     document.querySelectorAll('.nav-item-link, .mobile-nav-links a').forEach(link => {
       const href = link.getAttribute('href');
-      if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+      const isActive = href === '/' ? isHome : href === currentFile;
+      link.classList.toggle('active', isActive);
     });
   }
 
