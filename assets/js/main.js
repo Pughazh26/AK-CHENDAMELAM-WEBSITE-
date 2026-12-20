@@ -545,28 +545,7 @@
         btn.classList.add('is-active');
         const filter = btn.getAttribute('data-attraction-filter');
 
-        const section = document.getElementById('live-performance');
-    const enableVideoMetadata = () => {
-      allVideos.forEach(v => {
-        if (v.preload === 'none') {
-          v.preload = 'metadata';
-        }
-      });
-    };
-
-    if (section && 'IntersectionObserver' in window) {
-      const videoObserver = new IntersectionObserver((entries, obs) => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          enableVideoMetadata();
-          obs.disconnect();
-        }
-      }, { rootMargin: '400px 0px' });
-      videoObserver.observe(section);
-    } else {
-      window.addEventListener('load', enableVideoMetadata, { once: true });
-    }
-
-    cards.forEach(card => {
+        cards.forEach(card => {
           const cat = card.getAttribute('data-attraction-cat');
           if (filter === 'all' || cat === filter) {
             card.style.display = 'flex';
