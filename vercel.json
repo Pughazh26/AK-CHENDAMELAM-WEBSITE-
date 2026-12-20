@@ -4,17 +4,6 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "akchendamelam.com"
-        }
-      ],
-      "destination": "https://www.akchendamelam.com/:path*",
-      "permanent": true
     }
   ]
 }
